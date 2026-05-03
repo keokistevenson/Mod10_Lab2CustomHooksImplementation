@@ -1,10 +1,11 @@
 import { useState } from "react";
+import type { UsePaginationReturn } from "../types";
 
 function usePagination(
     totalItems: number,
     itemsPerPage: number = 10,
     initialPage: number = 1
-) {
+): UsePaginationReturn {
 
     // Helper function - Not Action
     function getValidPage(pageNumber: number): number {
