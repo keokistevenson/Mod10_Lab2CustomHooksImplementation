@@ -12,10 +12,12 @@ function PaginationDemo() {
         totalPages,
         startItemIndex,
         endItemIndex,
+        itemsOnCurrentPage,
         canNextPage,
         canPrevPage,
         nextPage,
         prevPage,
+        setPage,
     } = usePagination(items.length, 10, 1);
 
     // Get only the items for the current page
@@ -25,9 +27,7 @@ function PaginationDemo() {
         <div>
             <h2>Pagination Demo</h2>
 
-            <p>git 
-                Page {currentPage} of {totalPages}
-            </p>
+            <label>Items per page: </label><select></select>  <label>Total Items:</label> <input></input>
 
             <ol>
                 {currentItems.map((item) => (
@@ -37,9 +37,19 @@ function PaginationDemo() {
 
             <button onClick={prevPage} disabled={!canPrevPage}>Previous</button>
 
+            <p>
+                Page <input
+                    type="number"
+                    value={currentPage}
+                    min={1}
+                    max={totalPages}
+                    onChange={(e) => setPage(Number(e.target.value))}
+                /> of {totalPages}
+            </p>
+
             <button onClick={nextPage} disabled={!canNextPage}>Next</button>
 
-
+            <div>Showing items {startItemIndex + 1} - {endItemIndex} {" "} (Total on this page: {itemsOnCurrentPage})</div>
         </div>
     );
 }
