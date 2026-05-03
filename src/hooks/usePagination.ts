@@ -5,6 +5,14 @@ function usePagination(
     itemsPerPage: number = 10,
     initialPage: number = 1
 ) {
+
+    // Helper function - Not Action
+    function getValidPage(pageNumber: number): number {
+        if (pageNumber < 1) return 1;
+        if (pageNumber > totalPages) return totalPages;
+        return pageNumber;
+    }
+
     // Starts with initial page upon load
     const [currentPage, setCurrentPage] = useState(initialPage);
 
@@ -20,13 +28,7 @@ function usePagination(
 
     // Actions
     function setPage(potentialPage: number): void {
-
-        // Validate potential page number
-        let pageNumber = potentialPage;
-        if (potentialPage < 1) pageNumber = 1;
-        if (potentialPage > totalPages) pageNumber = totalPages;
-
-        setCurrentPage(pageNumber);
+        setCurrentPage(getValidPage(potentialPage));
     }
 
     function nextPage(): void {
